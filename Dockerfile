@@ -1,4 +1,4 @@
-# Multi-stage build. The model is trained during the image build so the
+# Runtime image. The model is trained during the image build so the
 # running container does not depend on a developer machine.
 FROM python:3.11-slim AS runtime
 
