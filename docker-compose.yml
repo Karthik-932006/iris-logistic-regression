@@ -1,0 +1,30 @@
+name: iris-logistic
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: iris-logistic-api:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      IRIS_ENV: production
+      IRIS_LOG_LEVEL: INFO
+      IRIS_LOG_JSON: "true"
+      IRIS_MODEL_PATH: /app/models/iris_logreg.json
+      IRIS_LOG_DIR: /app/logs
+      IRIS_CORS_ORIGINS: http://localhost:3000,http://localhost:8080
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

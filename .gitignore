@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+logs/*.log
+logs/*.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Pickled models are intentionally not committed (unsafe to load from untrusted sources).
+# The portable artifact is models/iris_logreg.json.
+*.pkl
+*.joblib
+*.pickle

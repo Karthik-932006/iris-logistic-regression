@@ -1,0 +1,16 @@
+[project]
+name = "iris-logistic-pipeline"
+version = "1.0.0"
+description = "Logistic regression classification service for the Iris dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Karthik" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
